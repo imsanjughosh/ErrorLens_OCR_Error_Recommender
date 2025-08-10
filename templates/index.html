@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<br>
+<div class="container">
+    <div class="row">
+        <h2 class="text-center">Select a file to upload</h2>
+        <p class="text-center">
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <ul>
+                {% for message in messages %}
+                <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% endwith %}
+        </p>
+        {% if filename %}
+        <div>
+            <img src="{{ url_for('display_image', filename=filename) }}">
+        </div>
+        {% endif %}
+
+        <br><br>
+        <div>
+            <h1 class="text-primary">{{text}}</h1>
+        </div>
+        <br><br>
+        <div>
+            <h1 class="text-danger">{{no_match}}</h1>
+        </div>
+
+        <br><br>
+        <ul>
+            {% for error in recommended_errors %}
+            <div>
+                <li class="text-success">
+                    {{ error.name }}
+                </li>
+                <p>URL: <a href="{{ error.url }}" target="_blank">{{ error.url }}</a></p>
+            </div>
+            {% endfor %}
+        </ul>
+
+        <br><br>
+        <form method="post" action="/" enctype="multipart/form-data">
+            <dl>
+                <p>
+                    <input type="file" name="file" class="form-control" autocomplete="off" required>
+                </p>
+            </dl>
+            <p>
+                <input type="submit" value="Submit" class="btn btn-info">
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}
